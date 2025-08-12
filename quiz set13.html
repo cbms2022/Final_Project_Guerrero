@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lesson 13: JavaScript & DOM</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: "Inter", sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f0f4f8;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+            box-sizing: border-box;
+        }
+
+        .container {
+            background-color: white;
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            max-width: 800px;
+            width: 100%;
+            margin-top: 50px;
+            margin-bottom: 50px;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #2d3748;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: #4a5568;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #edf2f7;
+            padding-bottom: 8px;
+        }
+
+        .output-section {
+            background-color: #f7fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 20px;
+            min-height: 100px;
+            overflow-y: auto;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 0.95rem;
+            color: #2d3748;
+            white-space: pre-wrap;
+            margin-top: 20px;
+        }
+
+        .output-section strong {
+            color: #3182ce;
+        }
+
+        .demo-item {
+            margin-bottom: 25px;
+            padding: 15px;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            background-color: #fefefe;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            text-align: center;
+        }
+
+        .demo-button {
+            background-color: #4299e1;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.1s ease;
+            box-shadow: 0 2px 5px rgba(66, 153, 225, 0.2);
+        }
+
+        .demo-button:hover {
+            background-color: #3182ce;
+            transform: translateY(-1px);
+        }
+
+        .demo-button:active {
+            transform: translateY(0);
+            box-shadow: 0 1px 3px rgba(66, 153, 225, 0.2);
+        }
+
+        .dom-change-div {
+            width: 150px;
+            height: 100px;
+            background-color: #cbd5e0;
+            border-radius: 8px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #2d3748;
+            font-weight: bold;
+            transition: background-color 0.5s ease;
+        }
+
+        .form-input {
+            border: 1px solid #cbd5e0;
+            padding: 8px 12px;
+            border-radius: 8px;
+            outline: none;
+            width: 100%;
+            max-width: 250px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+
+        <div class="demo-item">
+            <button class="demo-button" onclick="problem1()">Run Problem 1</button>
+            <div class="output-section" id="output1"></div>
+        </div>
+
+        <div class="demo-item">
+            <button class="demo-button" onclick="problem2()">Show Alert</button>
+        </div>
+
+        <div class="demo-item">
+            <div id="colorChangeDiv" class="dom-change-div">
+                Click button to change my color!
+            </div>
+            <button class="demo-button" onclick="problem3()">Change Color</button>
+        </div>
+
+        <div class="demo-item">
+            <input type="text" id="formInput" class="form-input" placeholder="Type something here..." />
+            <button class="demo-button" onclick="problem4()">Show Input in Alert</button>
+        </div>
+
+        <div class="demo-item">
+            <p id="onloadParagraph">Original text will be replaced on load.</p>
+        </div>
+    </div>
+
+    <script>
+        function appendOutput(outputId, text) {
+            const outputDiv = document.getElementById(outputId);
+            outputDiv.innerHTML += text + '<br>';
+        }
+
+        function problem1() {
+            const outputDiv = document.getElementById('output1');
+            outputDiv.innerHTML = '';
+
+            const person = {
+                name: "Joseph",
+                age: 30,
+                greet: function() {
+                    appendOutput('output1', `Hi, I'm ${this.name}!`);
+                }
+            };
+            person.greet();
+        }
+
+        function problem2() {
+            alert("Button clicked! This is an alert.");
+        }
+
+        function problem3() {
+            const colorChangeDiv = document.getElementById('colorChangeDiv');
+            if (colorChangeDiv.style.backgroundColor === 'rgb(144, 202, 249)') {
+                colorChangeDiv.style.backgroundColor = '#cbd5e0';
+                colorChangeDiv.textContent = 'Click button to change my color!';
+            } else {
+                colorChangeDiv.style.backgroundColor = '#90caf9';
+                colorChangeDiv.textContent = 'Color changed!';
+            }
+        }
+
+        function problem4() {
+            const formInput = document.getElementById('formInput');
+            const inputText = formInput.value.trim();
+
+            if (inputText === "") {
+                alert("Please enter some text in the input field.");
+            } else {
+                alert("You typed: " + inputText);
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const onloadParagraph = document.getElementById('onloadParagraph');
+            if (onloadParagraph) {
+                onloadParagraph.textContent = "This text was changed when the page loaded!";
+                onloadParagraph.style.color = '#38a169';
+                onloadParagraph.style.fontWeight = 'bold';
+            }
+        });
+    </script>
+
+</body>
+</html>

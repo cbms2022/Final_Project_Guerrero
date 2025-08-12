@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lesson 10: W12-Problem Set 10</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: "Inter", sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: yellow; /* Changed background to yellow */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            box-sizing: border-box;
+        }
+
+        .container {
+            background-color: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+            max-width: 800px;
+            width: 100%;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #333;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: #4a5568;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #edf2f7;
+            padding-bottom: 8px;
+        }
+
+        /* This media query will now have no visible effect on the background,
+           as the default body background is already yellow. */
+        @media (max-width: 500px) {
+            body {
+                background-color: yellow;
+            }
+        }
+
+        .hover-button {
+            background-color: #4299e1;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        .hover-button:hover {
+            background-color: #e53e3e;
+        }
+
+        .focus-input {
+            border: 2px solid #cbd5e0;
+            padding: 8px 12px;
+            border-radius: 8px;
+            outline: none;
+            transition: border-color 0.3s ease;
+        }
+        .focus-input:focus {
+            border-color: #3182ce;
+            box-shadow: 0 0 0 3px rgba(49, 130, 206, 0.2);
+        }
+
+        @keyframes fadeInBox {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        .fade-in-box {
+            background-color: #90cdf4;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            color: #2b6cb0;
+            animation: fadeInBox 1s ease-out forwards;
+            opacity: 0;
+        }
+
+        .font-size-transition {
+            font-size: 1rem;
+            color: #2d3748;
+            transition: font-size 0.3s ease;
+        }
+        .font-size-transition:hover {
+            font-size: 1.2rem;
+        }
+
+        @keyframes rotateDiv {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .rotate-div {
+            width: 80px;
+            height: 80px;
+            background-color: #f6ad55;
+            border-radius: 12px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-weight: bold;
+            animation: rotateDiv 3s linear infinite;
+        }
+
+        .responsive-image {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+            display: block;
+        }
+        @media (max-width: 768px) {
+            .responsive-image {
+                display: none;
+            }
+        }
+
+        .active-button {
+            background-color: #667eea;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: transform 0.1s ease-out;
+        }
+        .active-button:active {
+            transform: scale(1.05);
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+        .blinking-text {
+            color: #e53e3e;
+            font-weight: bold;
+            animation: blink 1s step-end infinite;
+        }
+
+        @keyframes slideInLeft {
+            from {
+                transform: translateX(-100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+        .slide-in-box {
+            background-color: #81e6d9;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            color: #234e52;
+            animation: slideInLeft 1.5s ease-out forwards;
+            opacity: 0;
+        }
+
+        .demo-item {
+            margin-bottom: 25px;
+            padding: 15px;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            background-color: #fefefe;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            text-align: center;
+        }
+        .demo-item-row {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+
+        <div class="section-title">Button Hover Effect</div>
+        <div class="demo-item">
+            <button class="hover-button">Hover Me!</button>
+        </div>
+
+        <div class="section-title">Input Focus Effect</div>
+        <div class="demo-item">
+            <input type="text" placeholder="Focus on me!" class="focus-input" />
+        </div>
+
+        <div class="section-title">Fade-in Box Animation</div>
+        <div class="demo-item">
+            <div class="fade-in-box">
+                This box fades in over 1 second!
+            </div>
+        </div>
+
+        <div class="section-title">Font Size Transition on Hover</div>
+        <div class="demo-item">
+            <p class="font-size-transition">Hello I'm Joseph Guerrero from BSIS!</p>
+        </div>
+
+        <div class="section-title">Rotating Div Animation</div>
+        <div class="demo-item">
+            <div class="rotate-div">Joseph</div>
+        </div>
+
+        <div class="section-title">Hide Image on Small Screens</div>
+        <div class="demo-item">
+            <img src="https://placehold.co/200x150/808080/FFFFFF?text=Hidden+Image" alt="Placeholder Image" class="responsive-image" />
+        </div>
+
+        <div class="section-title">Button Grow on Click</div>
+        <div class="demo-item">
+            <button class="active-button">Click Me!</button>
+        </div>
+
+        <div class="section-title">Blinking Text Effect</div>
+        <div class="demo-item">
+            <p class="blinking-text">BSIS!</p>
+        </div>
+
+        <div class="section-title">Slow Slide-in Animation from Left</div>
+        <div class="demo-item">
+            <div class="slide-in-box">
+                !
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

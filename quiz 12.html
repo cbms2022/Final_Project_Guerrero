@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Magic Button Webpage</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: "Inter", sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f0f4f8;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            box-sizing: border-box;
+        }
+
+        .magic-card {
+            background-color: white;
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            max-width: 450px;
+            width: 100%;
+            text-align: center;
+            transition: transform 0.3s ease-in-out;
+        }
+
+        .magic-card:hover {
+            transform: translateY(-5px);
+        }
+
+        h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #2d3748;
+            margin-bottom: 30px;
+        }
+
+        #magicParagraph {
+            font-size: 1.5rem;
+            font-weight: 500;
+            color: #4a5568;
+            margin-bottom: 30px;
+            min-height: 40px;
+            transition: color 0.5s ease;
+        }
+
+        .magic-text-purple {
+            color: #805ad5;
+        }
+
+        #magicButton {
+            background-color: #4299e1;
+            color: white;
+            padding: 14px 28px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.1s ease;
+            box-shadow: 0 5px 10px rgba(66, 153, 225, 0.2);
+        }
+
+        #magicButton:hover {
+            background-color: #3182ce;
+            transform: translateY(-2px);
+        }
+
+        #magicButton:active {
+            transform: translateY(0);
+            box-shadow: 0 2px 5px rgba(66, 153, 225, 0.2);
+        }
+
+        @media (max-width: 500px) {
+            .magic-card {
+                padding: 25px;
+                border-radius: 12px;
+            }
+            h1 {
+                font-size: 1.8rem;
+            }
+            #magicParagraph {
+                font-size: 1.2rem;
+            }
+            #magicButton {
+                font-size: 1.1rem;
+                padding: 12px 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="magic-card">
+        <h1>The Magic Button</h1>
+
+        <p id="magicParagraph">Nothing has happened yet.</p>
+
+        <button id="magicButton" onclick="toggleMagic()">Make Magic</button>
+    </div>
+
+    <script>
+        const magicParagraph = document.getElementById('magicParagraph');
+        const magicButton = document.getElementById('magicButton');
+        let isMagicActive = false;
+
+        function toggleMagic() {
+            if (!isMagicActive) {
+                magicParagraph.textContent = '✨ Ta-da! Magic happened!';
+                magicParagraph.classList.add('magic-text-purple');
+                magicButton.textContent = 'Undo Magic';
+                isMagicActive = true;
+            } else {
+                magicParagraph.textContent = 'Nothing has happened yet.';
+                magicParagraph.classList.remove('magic-text-purple');
+                magicButton.textContent = 'Make Magic';
+                isMagicActive = false;
+            }
+        }
+    </script>
+
+</body>
+</html>

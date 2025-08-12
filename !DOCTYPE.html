@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile Card</title>
+    <!-- Link to Tailwind CSS for utility classes -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Apply Inter font to the body for a clean and modern look */
+        body {
+            font-family: "Inter", sans-serif;
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            min-height: 100vh; 
+            background-color: #f0f2f5; 
+            padding: 20px; /*
+            box-sizing: border-box;
+        }
+
+        /* Custom CSS for the profile card */
+        .profile {
+            border: 2px solid #3b82f6; 
+            border-radius: 16px; 
+            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1); 
+
+            padding: 30px; 
+            margin: 20px; 
+
+            background-color: white; 
+
+            max-width: 400px; 
+            width: 100%; 
+            text-align: center; 
+        }
+
+       
+        .profile-image {
+            border-radius: 50%; 
+            width: 120px; 
+            height: 120px; 
+            object-fit: cover; 
+            border: 3px solid #60a5fa; 
+            margin-bottom: 20px; 
+            display: block; 
+            margin-left: auto; 
+            margin-right: auto; 
+        }
+
+      
+        .profile h1 {
+            font-size: 2.25rem;
+            color: #1f2937; 
+            margin-bottom: 10px; 
+            font-weight: 700; 
+        }
+
+        .profile p {
+            font-size: 1.1rem; 
+            color: #4b5563; 
+            line-height: 1.6; 
+            margin-bottom: 0; 
+        }
+
+        @media (max-width: 600px) {
+            .profile {
+                padding: 20px; 
+                margin: 10px; 
+            }
+
+            .profile h1 {
+                font-size: 1.75rem;
+            }
+
+            .profile p {
+                font-size: 1rem; 
+            }
+
+            .profile-image {
+                width: 100px; 
+                height: 100px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Profile Card Container -->
+    <div class="profile">
+        <!-- Profile Photo -->
+        <img src="YOUR_IMAGE_URL_HERE.jpg"
+     alt="Profile Photo"
+     class="profile-image"
+     onerror="this.onerror=null;this.src='https://placehold.co/120x120/CCCCCC/000000?text=Image+Error';">
+
+        <!-- Name -->
+        <h1>Joseph Guerrero</h1>
+
+        <!-- Short Description -->
+        <p>
+            I'm a web development student who enjoys building websites that are easy to use and look good. I like learning new things and improving my skills.
+        </p>
+    </div>
+
+</body>
+</html>

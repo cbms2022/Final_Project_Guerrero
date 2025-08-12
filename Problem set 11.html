@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lesson 11: Grade Checker</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: "Inter", sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f0f4f8;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            box-sizing: border-box;
+        }
+
+        .grade-card {
+            background-color: #e0f2fe; /* Changed background to a light blue */
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            max-width: 500px;
+            width: 100%;
+            text-align: center;
+            transition: transform 0.3s ease-in-out;
+        }
+
+        .grade-card:hover {
+            transform: translateY(-5px);
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #2d3748;
+            margin-bottom: 25px;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        label {
+            display: block;
+            font-size: 1rem;
+            color: #4a5568;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        input[type="text"],
+        input[type="number"] {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #cbd5e0;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            color: #2d3748;
+            outline: none;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        input[type="text"]:focus,
+        input[type="number"]:focus {
+            border-color: #4299e1;
+            box-shadow: 0 0 0 3px rgba(66, 153, 225, 0.2);
+        }
+
+        .check-button {
+            background-color: #4299e1;
+            color: white;
+            padding: 14px 28px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.1s ease;
+            box-shadow: 0 5px 10px rgba(66, 153, 225, 0.2);
+        }
+
+        .check-button:hover {
+            background-color: #3182ce;
+            transform: translateY(-2px);
+        }
+
+        .check-button:active {
+            transform: translateY(0);
+            box-shadow: 0 2px 5px rgba(66, 153, 225, 0.2);
+        }
+
+        #message {
+            margin-top: 30px;
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #2d3748;
+            min-height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 10px;
+            border-radius: 8px;
+            background-color: #e2e8f0;
+        }
+
+        .pass {
+            color: #2f855a;
+            background-color: #f0fff4;
+            border: 1px solid #9ae6b4;
+        }
+        .top-student {
+            color: #38a169;
+            background-color: #e6fffa;
+            border: 1px solid #81e6d9;
+        }
+        .fail {
+            color: #e53e3e;
+            background-color: #fff5f5;
+            border: 1px solid #feb2b2;
+        }
+
+        @media (max-width: 500px) {
+            .grade-card {
+                padding: 25px;
+                border-radius: 12px;
+            }
+            h1 {
+                font-size: 2rem;
+            }
+            input[type="text"],
+            input[type="number"] {
+                font-size: 1rem;
+                padding: 10px 12px;
+            }
+            .check-button {
+                font-size: 1.1rem;
+                padding: 12px 24px;
+            }
+            #message {
+                font-size: 1.1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="grade-card">
+        <h1>Student Grade Checker</h1>
+
+        <div class="input-group">
+            <label for="studentName">Student Name:</label>
+            <input type="text" id="studentName" placeholder="Enter name" />
+        </div>
+
+        <div class="input-group">
+            <label for="studentGrade">Grade:</label>
+            <input type="number" id="studentGrade" placeholder="Enter grade (0-100)" min="0" max="100" />
+        </div>
+
+        <button class="check-button" onclick="checkGrade()">Check Grade</button>
+
+        <div id="message">
+            <!-- Message will appear here -->
+        </div>
+    </div>
+
+    <script>
+        function checkGrade() {
+            const nameInput = document.getElementById('studentName');
+            const gradeInput = document.getElementById('studentGrade');
+            const messageDiv = document.getElementById('message');
+
+            const name = nameInput.value.trim();
+            const grade = parseInt(gradeInput.value);
+
+            // Clear previous classes
+            messageDiv.className = '';
+
+            if (name === "") {
+                messageDiv.textContent = "Please enter the student's name.";
+                messageDiv.classList.add('fail');
+                return;
+            }
+
+            if (isNaN(grade) || grade < 0 || grade > 100) {
+                messageDiv.textContent = "Please enter a valid grade between 0 and 100.";
+                messageDiv.classList.add('fail');
+                return;
+            }
+
+            let message = "";
+            if (grade >= 90) {
+                message = `Congrats, ${name}! You're a top student!`;
+                messageDiv.classList.add('top-student');
+            } else if (grade >= 75) {
+                message = `Congrats, ${name}! You passed!`;
+                messageDiv.classList.add('pass');
+            } else {
+                message = `Sorry, ${name}, better luck next time.`;
+                messageDiv.classList.add('fail');
+            }
+
+            messageDiv.textContent = message;
+        }
+    </script>
+
+</body>
+</html>
