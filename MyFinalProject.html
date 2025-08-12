@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Joseph Guerrero | Final Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* CSS Custom Properties for a clean, maintainable stylesheet */
+        :root {
+            --primary-color: #007bff; /* A nice blue for buttons and accents */
+            --secondary-color: #f4f7f6; /* The light gray background color */
+            --dark-color: #333; /* For headings and header background */
+            --light-color: #fff; /* For card backgrounds */
+            --text-color: #555; /* For body text */
+            --shadow-color: rgba(0, 0, 0, 0.1);
+            --border-radius: 12px; /* Rounded corners from the images */
+            --font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            font-family: var(--font-family);
+            margin: 0;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--secondary-color);
+            scroll-behavior: smooth;
+        }
+        
+        /* Header & Navigation: Inspired by first 3.png's header */
+        header {
+            background-color: var(--dark-color);
+            color: var(--light-color);
+            padding: 1.5rem 0; /* More padding for a modern feel */
+            text-align: center;
+            box-shadow: 0 4px 8px var(--shadow-color);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        header h1 {
+            margin: 0;
+            font-size: 2em;
+            font-weight: 700;
+        }
+        nav {
+            padding: 10px 0;
+            text-align: center;
+        }
+        nav ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+        }
+        nav ul li {
+            margin: 0 20px;
+        }
+        nav ul li a {
+            color: var(--light-color);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1em;
+            padding: 5px 10px;
+            border-radius: 5px;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+        nav ul li a:hover, nav ul li a:focus {
+            background-color: var(--primary-color);
+            color: var(--light-color);
+        }
+        
+        main {
+            padding: 2rem;
+            max-width: 1200px;
+            margin: 20px auto;
+            /* Main content wrapper with a card-like style */
+            background-color: var(--light-color);
+            border-radius: var(--border-radius);
+            box-shadow: 0 2px 10px var(--shadow-color);
+        }
+        
+        /* Sections: Enhanced with padding and bottom border for separation */
+        section {
+            padding: 40px 0;
+            border-bottom: 1px solid #eee; /* Lighter border for a cleaner look */
+        }
+        section:last-child {
+            border-bottom: none;
+        }
+        section h2 {
+            color: var(--primary-color);
+            font-size: 2em;
+            margin-top: 0;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .section-content {
+            padding: 0 20px;
+        }
+
+        /* Profile Card (from first 1.png & first 4.png) */
+        .profile-card {
+            background: var(--light-color);
+            padding: 2.5rem;
+            border-radius: var(--border-radius);
+            box-shadow: 0 4px 15px var(--shadow-color);
+            text-align: center;
+            max-width: 500px;
+            margin: 0 auto 2rem;
+        }
+        .profile-img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        /* Buttons (from first 4.png, first 6.png, first 7.png) */
+        .btn {
+            display: inline-block;
+            background-color: var(--primary-color);
+            color: var(--light-color);
+            padding: 0.8rem 2rem;
+            text-decoration: none;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: background-color 0.3s ease, transform 0.3s ease;
+        }
+        .btn:hover {
+            background-color: #0056b3;
+            transform: translateY(-2px); /* A subtle hover effect */
+        }
+
+        /* Form Styling (from first 6.png) */
+        .form-container {
+            background: #e9f0f4; /* A light blue shade for the form section */
+            padding: 2.5rem;
+            border-radius: var(--border-radius);
+            box-shadow: 0 4px 15px var(--shadow-color);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        .form-container label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+        .form-container input, .form-container textarea {
+            width: 100%;
+            padding: 0.8rem;
+            margin-bottom: 1.5rem;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+        .form-container input:focus, .form-container textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 5px rgba(0, 123, 255, 0.5);
+        }
+
+        /* Multimedia Specific Styles */
+        .media-container {
+            margin-bottom: 30px;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            background-color: #f9f9f9;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+        .media-container h3 {
+            color: #4a69bd;
+            font-size: 1.3em;
+            margin-top: 0;
+            margin-bottom: 15px;
+        }
+        audio, video {
+            display: block;
+            margin-top: 15px;
+            width: 100%;
+            max-width: 700px;
+            border-radius: 5px;
+        }
+        iframe {
+            display: block;
+            margin-top: 15px;
+            border: none;
+            width: 100%;
+            max-width: 700px;
+            border-radius: 5px;
+        }
+        .youtube-iframe {
+            height: 393px;
+        }
+        .map-iframe {
+            height: 400px;
+        }
+        p.media-note {
+            font-size: 0.9em;
+            color: #666;
+            margin-top: 10px;
+            font-style: italic;
+        }
+
+        footer {
+            background-color: var(--dark-color);
+            color: var(--light-color);
+            text-align: center;
+            padding: 20px 0;
+            margin-top: 40px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2em;
+            }
+            nav ul {
+                flex-direction: column;
+            }
+            nav ul li {
+                margin: 5px 0;
+            }
+            main {
+                padding: 1rem;
+                margin: 10px auto;
+            }
+            .section-padded {
+                padding: 2rem 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Joseph's Website</h1>
+        <nav>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#multimedia">Multimedia</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li><a href="#projects">Projects</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="home">
+            <div class="profile-card">
+                <img src="YOUR_IMAGE_URL_HERE.jpg" alt="Joseph Guerrero" class="profile-img">
+                <h2>Joseph Guerrero</h2>
+                <p>I'm a web development student who enjoys building websites that are easy to use and look good. I like learning new things and improving my skills.</p>
+                <a href="#projects" class="btn">View My Work</a>
+            </div>
+        </section>
+
+        <section id="about">
+            <h2>About Us</h2>
+            <div class="section-content">
+                <p>We are a dedicated team passionate about creating engaging and informative web experiences. Our mission is to combine robust HTML structure with rich media content to deliver a seamless and enjoyable user journey.</p>
+                <p>Learn more about our values and the expertise we bring to every project.</p>
+            </div>
+        </section>
+
+        <section id="services">
+            <h2>Our Services</h2>
+            <div class="section-content">
+                <p>We offer a wide range of services tailored to meet your needs. Our expertise includes web development, content creation, and digital marketing strategies. We pride ourselves on delivering high-quality solutions that help our clients succeed in the digital landscape.</p>
+                <ul>
+                    <li><strong>Web Development:</strong> From front-end design to back-end functionality.</li>
+                    <li><strong>Content Creation:</strong> Engaging and SEO-friendly articles, blogs, and multimedia.</li>
+                    <li><strong>Digital Marketing:</strong> Strategies to boost your online presence and reach.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="multimedia">
+            <h2>Multimedia Fun!</h2>
+            <div class="section-content">
+                <p>Here's a section dedicated to showcasing various media elements embedded directly into the webpage. Experience interactive audio, video, maps, and YouTube content!</p>
+
+                <div class="media-container">
+                    <h3>My Favorite Song (Audio Player)</h3>
+                    <p class="media-note">This is a royalty-free classical music piece from Wikimedia Commons. Use the player controls to play.</p>
+                    <audio controls>
+                        <source src="https://upload.wikimedia.org/wikipedia/commons/e/e0/Overture_from_The_Marriage_of_Figaro.ogg" type="audio/ogg">
+                        <source src="https://upload.wikimedia.org/wikipedia/commons/b/b3/Mozart_-_Le_nozze_di_Figaro_-_Klavierauszug_-_ouvert%C3%BCre_F-Dur.mp3" type="audio/mpeg">
+                        Your browser does not support the audio element.
+                    </audio>
+                </div>
+
+                <div class="media-container">
+                    <h3>Custom Video Player with Poster & Autoplay (Muted)</h3>
+                    <p class="media-note">
+                        This royalty-free video (Lake McDonald) from Wikimedia Commons will autoplay silently. You can unmute it using the player controls.
+                        <br><em>*Note: Autoplay works only if the video is muted in modern browsers.</em>
+                    </p>
+                    <video autoplay muted controls poster="https://via.placeholder.com/700x393?text=Custom+Video+Poster">
+                        <source src="https://upload.wikimedia.org/wikipedia/commons/transcoded/0/07/Lake_Mcdonald.webm/Lake_Mcdonald.webm.480p.vp9.webm" type="video/webm">
+                        <source src="https://upload.wikimedia.org/wikipedia/commons/transcoded/0/07/Lake_Mcdonald.mp4/Lake_Mcdonald.mp4.480p.vp9.mp4" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                </div>
+
+                <div class="media-container">
+                    <h3>Embedded YouTube Video</h3>
+                    <p class="media-note">This is the official embed for "Lo-fi Hip Hop Radio - Beats to Relax/Study to" by Lofi Girl.</p>
+                    <iframe
+                        class="youtube-iframe"
+                        width="700"
+                        height="393"
+                        src="https://www.youtube.com/embed/jfKfPfyJRdk"
+                        title="YouTube video player"
+                        frameborder="0"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                        allowfullscreen>
+                    </iframe>
+                </div>
+
+                <div class="media-container">
+                    <h3>Interactive Google Map</h3>
+                    <p class="media-note">This interactive map directly embeds the location of Bayugan City, Caraga, Philippines.</p>
+                    <iframe
+                        class="map-iframe"
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d63303.831941101275!2d125.74124516006297!3d8.711177741249974!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3301de06f0b0162f%3A0x7701dfc0b4f8d951!2sBayugan%2C%20Agusan%20Del%20Sur!5e0!3m2!1sen!2sph!4v1710608081915!5m2!1sen!2sph"
+                        width="700"
+                        height="400"
+                        style="border:0;"
+                        allowfullscreen=""
+                        loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                </div>
+            </div>
+        </section>
+        
+        <section id="projects">
+            <h2>My Projects</h2>
+            <div class="project-grid">
+                <div class="project-card profile-card">
+                    <h3>Project One: Grade Checker</h3>
+                    <p>A simple form-based application to check student grades.</p>
+                    <a href="#" class="btn">Check it out</a>
+                </div>
+                <div class="project-card profile-card">
+                    <h3>Project Two: UI Animations</h3>
+                    <p>A showcase of various CSS animations and interactive elements.</p>
+                    <a href="#" class="btn">See the animations</a>
+
+                </div>
+            </div>
+
+        </section>
+
+        <section id="contact">
+            <h2>Contact Us</h2>
+            <div class="form-container">
+                <p>Have questions or need assistance? Feel free to reach out to us! You can send us an email at <a href="mailto:josephlguerrero@asscat.edu.ph">josephlguerrero@asscat.edu.ph</a> or call us at 09958810788.</p>
+                <p>Our team is available Monday to Friday, from 9:00 AM to 5:00 PM (PST).</p>
+                <address>
+                    Poblacion<br>
+                    Bayugan City, Agusan del Sur 8502<br>
+                    PHILIPPINES
+                </address>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2025 Joseph's Website. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>
